@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUGGI HUTTI | Resort and Event space</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div id="loader">
+    <div class="loader-logo">SUGGI HUTTI</div>
+  </div>
+
+  <header id="header">
+    <div class="logo">SUGGI HUTTI<span>.</span></div>
+    <nav id="nav">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#spaces">Spaces</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></div>
+  </header>
+
+  <section id="hero">
+    <video autoplay muted loop playsinline preload="metadata" id="heroVideo">
+      <source src="Dron.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-sub">Where Every Celebration Becomes Timeless</span>
+      <h1 class="hero-title">Suggi Hutti <em>Resort </em><br>& Event space</h1>
+      <p class="hero-text">Crafting unforgettable weddings, galas, and private events with graceful decor, exquisite
+        cuisine, and heartfelt service.</p>
+      <a href="#gallery" class="btn">View Our Events</a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-wrap">
+      <div class="about-img-box reveal" data-anim="left">
+        <img loading="lazy" decoding="async" class="about-img" src="saga/name1.jpg" alt="Hall Interior">
+        <div class="about-img-accent"></div>
+      </div>
+      <div class="about-text reveal" data-anim="right">
+        <span class="accent-text" style="color:var(--burgundy);font-size:1.3rem">Our Story</span>
+        <h2 style="font-size:2.4rem;margin:10px 0 25px">A Legacy of Elegant Celebrations</h2>
+        <p>For over a decade, SUGGI HUTTI has transformed ordinary venues into extraordinary memories. Our grand hall,
+          adorned with crystal chandeliers and burgundy drapery, sets the stage for weddings, anniversaries, and
+          corporate soirées alike.</p>
+        <p>Paired with our great catering team, we deliver a seamless experience — from the first toast to the
+          final dance — tailored precisely to your vision.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="spaces">
+    <div class="section-head reveal" data-anim="rise"><span>Rooms &amp; Spaces</span><br>
+      <h2>Find Your Perfect Space</h2>
+    </div>
+    <p class="space-intro reveal" data-anim="rise">
+      From spacious celebration halls and comfortable dining areas to relaxing rooms
+      and outdoor gardens, every space is designed to make your special occasions memorable.
+    </p>
+
+    <div class="space-wrap">
+
+      <div class="space-tabs reveal" data-anim="zoom">
+        <div class="space-tab active" data-room="all">All Spaces</div>
+        <div class="space-tab" data-room="halls">Halls</div>
+        <div class="space-tab" data-room="dining">Dining</div>
+        <div class="space-tab" data-room="suites">Suites &amp; Rooms</div>
+        <div class="space-tab" data-room="outdoor">Outdoor</div>
+      </div>
+
+      <div class="rooms-grid" id="roomsGrid">
+
+        <!-- 1. Grand Ballroom -->
+        <article class="room-card tilt reveal" data-type="halls" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none" poster="saga/Grand.webp">
+              <source src="saga/Grand.webp" type="video/mp4">
+            </video>
+            <span class="room-badge">Banquet Hall</span>
+            <div class="room-cap">👥 Seats up to <b>1000</b></div>
+          </div>
+          <div class="room-body">
+            <h3>The Grand Ballroom</h3>
+            <div class="room-sub">Spacious &amp; celebration-ready</div>
+            <p>
+              A spacious venue designed for grand weddings, receptions and celebrations,
+              offering ample seating and room for unforgettable gatherings.
+            </p>
+            <ul class="room-feats">
+              <li>❄️ Open Air-Conditioned</li>
+              <li>🎤 Stage &amp; Sound</li>
+              <li>💡 Elegant Lighting</li>
+              <li>🪑 Flexible Seating</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 2. Celebration Hall -->
+        <article class="room-card tilt reveal" data-type="halls" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/hall.mp4" type="video/mp4">
+            </video>
+            <span class="room-badge">Banquet Hall</span>
+            <div class="room-cap">👥 Seats up to <b>400</b></div>
+          </div>
+          <div class="room-body">
+            <h3>Celebration Hall</h3>
+            <div class="room-sub">Simple, spacious &amp; welcoming</div>
+            <p>
+              A comfortable and spacious hall ideal for engagements, family celebrations,
+              receptions and special occasions.
+            </p>
+            <ul class="room-feats">
+              <li>🏛️ Spacious Hall</li>
+              <li>🎶 Sound System</li>
+              <li>🌸 Decor Ready</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 3. Dining Area -->
+        <article class="room-card tilt reveal" data-type="dining" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/oota1.mp4" type="video/mp4">
+            </video>
+            <span class="room-badge">Dining</span>
+            <div class="room-cap">👥 Seats up to <b>500</b></div>
+          </div>
+          <div class="room-body">
+            <h3>Grand Dining Area</h3>
+            <div class="room-sub">A delightful space for every feast</div>
+            <p>
+              A spacious dining area designed to accommodate guests comfortably
+              during weddings, celebrations and family gatherings.
+            </p>
+            <ul class="room-feats">
+              <li>🍽️ Buffet Dining</li>
+              <li>🪑 Spacious Seating</li>
+              <li>🧼 Convenient Wash Area</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 4. Kids Playground -->
+        <article class="room-card tilt reveal" data-type="outdoor" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/Kids1.mp4" type="video/mp4">
+            </video>
+            <span class="room-badge">Kids &amp; Playground</span>
+            <div class="room-cap">👨‍👩‍👧‍👦 Family Friendly</div>
+          </div>
+          <div class="room-body">
+            <h3>Kids &amp; Playground</h3>
+            <div class="room-sub">Fun, play &amp; outdoor enjoyment</div>
+            <p>
+              A cheerful outdoor play area where children can enjoy swings, slides
+              and play equipment while families make lasting memories.
+            </p>
+            <ul class="room-feats">
+              <li>🛝 Slides &amp; Swings</li>
+              <li>🤸 Outdoor Play Equipment</li>
+              <li>🌳 Open Green Space</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 5. Accommodation -->
+        <article class="room-card tilt reveal" data-type="suites" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/room1.MP4" type="video/mp4">
+            </video>
+            <span class="room-badge">Accommodation</span>
+            <div class="room-cap">🏡 Comfortable Stay</div>
+          </div>
+          <div class="room-body">
+            <h3>Comfortable Stay Rooms</h3>
+            <div class="room-sub">Rest, refresh &amp; unwind</div>
+            <p>
+              Comfortable accommodation surrounded by greenery, offering guests
+              a peaceful place to relax and freshen up during their celebrations.
+            </p>
+            <ul class="room-feats">
+              <li>🛏️ Comfortable Rooms</li>
+              <li>🌿 Peaceful Surroundings</li>
+              <li>🚿 Private Facilities</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 6. Guest Seating Hall -->
+        <article class="room-card tilt reveal" data-type="halls" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/Room2.MP4" type="video/mp4">
+            </video>
+            <span class="room-badge">Guest Seating</span>
+            <div class="room-cap">🪑 Spacious Seating</div>
+          </div>
+          <div class="room-body">
+            <h3>Guest Seating Hall</h3>
+            <div class="room-sub">Comfortable seating for gatherings</div>
+            <p>
+              A well-arranged seating space with neatly decorated chairs,
+              ideal for ceremonies, gatherings and special events.
+            </p>
+            <ul class="room-feats">
+              <li>🪑 Organized Seating</li>
+              <li>🏛️ Covered Hall</li>
+              <li>🎉 Event Ready</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 7. Garden Lawn -->
+        <article class="room-card tilt reveal" data-type="outdoor" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/Lawn.mp4" type="video/mp4">
+            </video>
+            <span class="room-badge">Outdoor</span>
+            <div class="room-cap">👥 Seats up to <b>800</b></div>
+          </div>
+          <div class="room-body">
+            <h3>Garden Lawn &amp; Courtyard</h3>
+            <div class="room-sub">Nature, fresh air &amp; open celebrations</div>
+            <p>
+              A beautiful outdoor setting surrounded by greenery, perfect for ceremonies,
+              family gatherings, outdoor celebrations and memorable photographs.
+            </p>
+            <ul class="room-feats">
+              <li>🌿 Landscaped Garden</li>
+              <li>🌴 Natural Surroundings</li>
+              <li>🎉 Outdoor Celebrations</li>
+              <li>🚗 Easy Access</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 8. NEW: Wedding Stage -->
+        <article class="room-card tilt reveal" data-type="halls" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/wedramp.mp4" type="video/mp4">
+            </video>
+            <span class="room-badge">Banquet Hall</span>
+            <div class="room-cap">💍 Wedding Ready</div>
+          </div>
+          <div class="room-body">
+            <h3>Wedding Stage &amp; Mandap</h3>
+            <div class="room-sub">Where the celebration begins</div>
+            <p>
+              A beautifully set stage area for wedding ceremonies, receptions and
+              photographs, with space for decor and family gatherings.
+            </p>
+            <ul class="room-feats">
+              <li>🌸 Decor Ready</li>
+              <li>💡 Stage Lighting</li>
+              <li>📸 Photo Friendly</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+        <!-- 9. NEW: Bridal Room -->
+        <article class="room-card tilt reveal" data-type="suites" data-anim="up">
+          <div class="room-media">
+            <video muted loop playsinline preload="none">
+              <source src="saga/bridgroom.mp4" type="video/mp4">
+            </video>
+            <span class="room-badge">Accommodation</span>
+            <div class="room-cap">👰 Private Rooms</div>
+          </div>
+          <div class="room-body">
+            <h3>Bridal &amp; Groom Rooms</h3>
+            <div class="room-sub">Get ready in comfort</div>
+            <p>
+              Private, comfortable rooms where the couple and family can get ready
+              and relax before the ceremony begins.
+            </p>
+            <ul class="room-feats">
+              <li>🛏️ Comfortable Rooms</li>
+              <li>🪞 Dressing Space</li>
+              <li>🚿 Private Facilities</li>
+            </ul>
+            <a href="#contact" class="room-link">Enquire Now <i>→</i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="environment">
+    <div class="section-head reveal"><span>The Ambience</span><br>
+      <h2>Our Environment</h2>
+    </div>
+    <div class="env-slider reveal">
+      <button class="arrow" id="envPrev" aria-label="Previous">&#8249;</button>
+
+      <div class="env-viewport" id="envViewport">
+        <div class="env-track" id="envTrack">
+
+          <div class="env-card">
+            <div class="env-img">
+              <video muted loop playsinline preload="metadata" aria-label="Nature surrounded pathway">
+                <source src="Environment/m5.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="env-body">
+              <h3>Peaceful Green Pathways</h3>
+              <p>Walk through beautiful stone pathways surrounded by lush greenery, tropical plants and peaceful natural
+                scenery.</p>
+            </div>
+          </div>
+
+          <div class="env-card">
+            <div class="env-img">
+              <video muted loop playsinline preload="metadata" aria-label="Outdoor washing area">
+                <source src="Environment/m6.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="env-body">
+              <h3>Outdoor Washing Area</h3>
+              <p>A spacious outdoor washing area featuring multiple stainless-steel wash basins and individual water
+                taps, with a covered walkway and a natural, tree-lined surroundings.</p>
+            </div>
+          </div>
+
+          <div class="env-card">
+            <div class="env-img">
+              <video muted loop playsinline preload="metadata" aria-label="Green landscaped garden">
+                <source src="Environment/M1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="env-body">
+              <h3>Lush Green Gardens</h3>
+              <p>Enjoy beautifully maintained greenery, tropical plants and open lawn spaces that bring calm and
+                freshness to every visit.</p>
+            </div>
+          </div>
+
+          <div class="env-card">
+            <div class="env-img">
+              <video muted loop playsinline preload="metadata" aria-label="Garden pathway beside resort building">
+                <source src="Environment/m2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="env-body">
+              <h3>Spacious Parking Area</h3>
+              <p>Enjoy convenient and secure parking with ample space for vehicles, ensuring easy access and a
+                comfortable experience for every guest.</p>
+            </div>
+          </div>
+
+          <div class="env-card">
+            <div class="env-img">
+              <video muted loop playsinline preload="metadata" aria-label="Rustic resort surroundings">
+                <source src="Environment/m3.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="env-body">
+              <h3>Rustic Charm &amp; Comfort</h3>
+              <p>A blend of traditional architecture, natural surroundings and relaxed outdoor spaces creates a
+                welcoming countryside atmosphere.</p>
+            </div>
+          </div>
+
+          <div class="env-card">
+            <div class="env-img">
+              <video muted loop playsinline preload="metadata" aria-label="Tropical landscaped surroundings">
+                <source src="Environment/m4.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="env-body">
+              <h3>Nature All Around</h3>
+              <p>Surrounded by palms, tropical plants and vibrant greenery, our property offers a peaceful setting to
+                unwind and reconnect with nature.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="arrow" id="envNext" aria-label="Next">&#8250;</button>
+    </div>
+
+    <div class="sdots" id="envDots"></div>
+  </section>
+  <section id="services">
+    <div class="section-head reveal"><span>What We Offer</span><br>
+      <h2>Our Signature Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card tilt reveal" data-anim="up">
+        <div class="service-icon">🍾</div>
+        <h3>Celebrations &amp; Events</h3>
+        <p>Bespoke wedding planning and decor that brings your dream day to life, down to the smallest detail.</p>
+      </div>
+      <div class="service-card tilt reveal" data-anim="up">
+        <div class="service-icon">🍽️</div>
+        <h3>Gourmet Catering</h3>
+        <p>A curated menu of international and local cuisine, prepared fresh by our award-winning chefs.</p>
+      </div>
+      <div class="service-card tilt reveal" data-anim="up">
+        <div class="service-icon">💐</div>
+        <h3>Decor &amp; Entertainment</h3>
+        <p>Floral artistry and classic décor design that transforms our hall into your personal vision.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-head reveal"><span>Our Portfolio</span><br>
+      <h2>Our Venue Gallery</h2>
+    </div>
+    <div class="filter-bar reveal">
+      <div class="filter-btn active" data-filter="all">All</div>
+      <div class="filter-btn" data-filter="wedding">Weddings</div>
+      <div class="filter-btn" data-filter="entrance">Entrance</div>
+      <div class="filter-btn" data-filter="stay">Stay</div>
+      <div class="filter-btn" data-filter="garden">Garden</div>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid">
+
+      <div class="gallery-item big" data-cat="wedding" data-src="gallery/E1.webp" data-type="img">
+        <img loading="lazy" decoding="async" src="gallery/E1.webp" alt="Floral wedding entrance">
+        <div class="gallery-overlay"><span>Wedding</span>
+          <h4>Floral Wedding Entrance</h4>
+        </div>
+      </div>
+
+      <div class="gallery-item wide" data-cat="entrance" data-src="gallery/E2.webp" data-type="img">
+        <img loading="lazy" decoding="async" src="gallery/E2.webp" alt="Suggi Hatti party hall entrance">
+        <div class="gallery-overlay"><span>Entrance</span>
+          <h4>Party Hall Entrance</h4>
+        </div>
+      </div>
+
+      <div class="gallery-item tall" data-cat="entrance" data-src="gallery/E3.jpg" data-type="img">
+        <img loading="lazy" decoding="async" src="gallery/E3.jpg" alt="Main gate">
+        <div class="gallery-overlay"><span>Entrance</span>
+          <h4>Main Gate</h4>
+        </div>
+      </div>
+
+      <div class="gallery-item tall" data-cat="stay" data-src="gallery/E4.jpg" data-type="img">
+        <img loading="lazy" decoding="async" src="gallery/E4.jpg" alt="Brick cottage">
+        <div class="gallery-overlay"><span>Stay</span>
+          <h4>Brick Cottage</h4>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="garden" data-src="gallery/E6.jpg" data-type="img">
+        <img loading="lazy" decoding="async" src="gallery/E6.jpg" alt="Landscaped garden and hall">
+        <div class="gallery-overlay"><span>Garden</span>
+          <h4>Landscaped Garden</h4>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="garden" data-src="gallery/E5.jpg" data-type="img">
+        <img loading="lazy" decoding="async" src="gallery/E5.jpg" alt="Garden pathway">
+        <div class="gallery-overlay"><span>Garden</span>
+          <h4>Garden Pathway</h4>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <section id="cta">
+    <h2 class="reveal">Let's Plan Your Perfect Celebration</h2>
+    <p class="reveal">Book a tour of our hall and taste our signature menu today.</p>
+    <div class="cta-buttons reveal"><a href="#contact" class="btn">Book Now</a><a href="tel:+919448654164"
+        class="btn">Call Us</a></div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head reveal"><span>Get In Touch</span><br>
+      <h2>Reserve Your Date</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="reveal">
+        <iframe src="https://maps.google.com/maps?q=Suggi+hatti@12.2774679,76.5455581&z=16&output=embed" width="100%"
+          height="350" style="border:0; display:block; margin-bottom:20px;" allowfullscreen="" loading="lazy"
+          title="Suggi hatti location" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p>📞 +91 82125 98980 / +91 97251 02919</p><br>
+
+        <p>🕒 Monday – Sunday, 7:30 AM – 10:00 PM</p><br>
+      </div>
+
+      <form class="reveal" id="enquiry" novalidate>
+        <input name="name" placeholder="Your Name" required>
+        <input name="phone" type="tel" placeholder="Phone" required pattern="[0-9+ \(\)\-]{8,15}">
+        <input name="email" type="email" placeholder="Email (optional)">
+        <input name="event_date" id="eventDate" type="date" aria-label="Event date (from today onwards)" required>
+        <textarea name="message" placeholder="Tell us about your event (type of event, number of guests)..."
+          required></textarea>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+        <button class="btn solid" id="sendBtn" type="submit">Send Inquiry on WhatsApp</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+
+      <!-- Column 1: Brand -->
+      <div class="footer-col">
+        <div class="footer-logo">SUGGI HUTTI<span>.</span></div>
+        <p style="font-size:.85rem;line-height:1.8">Crafting timeless celebrations through elegant venues and exquisite
+          catering since 2012.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Services -->
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Weddings</a></li>
+          <li><a href="#services">Catering</a></li>
+          <li><a href="#services">Corporate Events</a></li>
+          <li><a href="#services">Private Parties</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Book Your Event -->
+      <div class="footer-col">
+        <h4>Book Your Event</h4>
+        <p style="font-size:.85rem;margin-bottom:15px">
+          Weddings, receptions &amp; celebrations. Check date availability with us today.
+        </p>
+        <a class="btn btn-solid"
+          href="https://wa.me/919448654164?text=Hi%2C%20I%20would%20like%20to%20check%20hall%20availability."
+          target="_blank" rel="noopener"
+          style="animation:none;opacity:1;padding:12px 30px;font-size:.75rem;display:inline-block;margin-bottom:12px">
+          Chat on WhatsApp
+        </a>
+        <p style="font-size:.85rem;margin:0">
+          <i class="fas fa-phone" style="margin-right:8px"></i>
+          <a href="tel:+919448654164">+91 94486 54164</a>
+        </p>
+      </div>
+
+    </div><!-- /footer-grid -->
+
+    <div class="footer-bottom">&copy; 2026 <span>SUGGI HUTTI</span> Party Hall &amp; Catering. All Rights Reserved.
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-close" id="lightboxClose">&times;</div>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+  <div id="backTop">↑</div>
+
+  <script src="js/main.js" defer></script>
+
+</body>
+
+</html>
