@@ -2542,3 +2542,63 @@ img {
 .env-img img {
   backface-visibility: visible;
 }
+
+/* ---- Service icons (SVG) ---- */
+.service-icon {
+  width: 92px;
+  height: 92px;
+  background: #fffaf2;
+}
+
+.service-icon svg {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+}
+
+.ic-m {
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic-mf {
+  fill: var(--burgundy);
+  stroke: none;
+}
+
+.ic-g {
+  fill: var(--gold);
+  stroke: none;
+}
+
+.ic-gs {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ic-c {
+  fill: #fffaf2;
+}
+
+/* on hover the circle turns burgundy, so flip the burgundy parts to cream */
+.service-card:hover .ic-m {
+  stroke: var(--cream);
+}
+
+.service-card:hover .ic-mf {
+  fill: var(--cream);
+}
+
+.service-card:hover .ic-c {
+  fill: var(--burgundy);
+}
+
+/* the circle used to spin 360° on hover; keep the icon upright instead */
+.service-card:hover .service-icon {
+  transform: scale(1.06);
+}
