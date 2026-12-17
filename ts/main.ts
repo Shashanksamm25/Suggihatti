@@ -1,11 +1,10 @@
-/* SUGGI HUTTI – main script (TypeScript). Compiles to js/main.js */
+/* SUGGI HATTI – main script (TypeScript). Compiles to js/main.js */
 
-const $ = <T extends HTMLElement = HTMLElement>(sel: string): T | null => document.querySelector<T>(sel);
 const $$ = <T extends HTMLElement = HTMLElement>(sel: string): NodeListOf<T> => document.querySelectorAll<T>(sel);
 const byId = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 
-/* ---------- Loader ---------- */
-window.addEventListener('load', () => setTimeout(() => byId('loader').classList.add('hide'), 800));
+/* ---------- Loader: hide as soon as the page is parsed (don't wait for media) ---------- */
+setTimeout(() => byId('loader').classList.add('hide'), 500);
 
 /* ---------- Header, back-to-top, mobile menu ---------- */
 const header = byId('header');
@@ -18,18 +17,27 @@ backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smo
 /* ---------- Scroll reveal ---------- */
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { (e.target as HTMLElement).classList.add('active'); io.unobserve(e.target); } });
-}, { threshold: 0.08, rootMargin: '0px 0px 15% 0px' });
+}, { threshold: 0, rootMargin: '0px 0px 40% 0px' });
 $$('.reveal').forEach(el => io.observe(el));
 
 /* ---------- Gallery filter ---------- */
 const filterBtns = $$('.filter-btn');
 const galleryItems = $$('.gallery-item');
+const galleryGrid = byId('galleryGrid');
 filterBtns.forEach(btn => btn.addEventListener('click', () => {
   filterBtns.forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const f = btn.getAttribute('data-filter');
+  galleryGrid.classList.toggle('filtered', f !== 'all');
+  let n = 0;
   galleryItems.forEach(it => {
-    it.style.display = (f === 'all' || it.getAttribute('data-cat') === f) ? 'block' : 'none';
+    const show = f === 'all' || it.getAttribute('data-cat') === f;
+    it.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    it.classList.remove('pop');
+    it.style.setProperty('--d', `${n++ * 70}ms`);
+    void it.offsetWidth; // restart animation
+    it.classList.add('pop');
   });
 }));
 
@@ -50,23 +58,9 @@ galleryItems.forEach(item => item.addEventListener('click', () => {
   lightbox.classList.add('active');
 }));
 
-/* ---------- Testimonials slider ---------- */
-const slides = $$('.testi-slide');
-const dots = $$('.dot');
-let currentSlide = 0;
-function showSlide(i: number): void {
-  slides.forEach(s => s.classList.remove('active'));
-  dots.forEach(d => d.classList.remove('active'));
-  slides[i].classList.add('active');
-  dots[i].classList.add('active');
-  currentSlide = i;
-}
-dots.forEach(d => d.addEventListener('click', () => showSlide(Number(d.getAttribute('data-i')))));
-if (slides.length) setInterval(() => showSlide((currentSlide + 1) % slides.length), 5000);
-
 /* ---------- Smooth anchors ---------- */
-$$<HTMLAnchorElement>('a[href^="#"]').forEach(a => a.addEventListener('click', function (this: HTMLAnchorElement, e: Event) {
-  const id = this.getAttribute('href') ?? '';
+$$<HTMLAnchorElement>('a[href^="#"]').forEach(a => a.addEventListener('click', (e: Event) => {
+  const id = a.getAttribute('href') ?? '';
   if (id.length > 1) {
     e.preventDefault();
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -104,7 +98,7 @@ form.addEventListener('submit', (e: Event) => {
   }
 
   const lines = [
-    '*New Hall Booking Inquiry - Suggi Hutti*',
+    '*New Hall Booking Inquiry - Suggi Hatti*',
     '',
     `*Name:* ${get('name')}`,
     `*Phone:* ${get('phone')}`,
@@ -121,39 +115,14 @@ form.addEventListener('submit', (e: Event) => {
   else window.location.href = url; // popup blocked
 });
 
-/* =========================================================
-   Enhancements: stagger, tilt, counters, progress, rooms
-   ========================================================= */
-
-/* Stagger delays inside every group of cards */
-['.services-grid', '.rooms-grid', '.env-grid', '.env-stats'].forEach(sel => {
+/* ---------- Stagger delays ---------- */
+['.services-grid', '.rooms-grid'].forEach(sel => {
   $$(sel).forEach(grid => {
-    Array.from(grid.children).forEach((c, i) => (c as HTMLElement).style.setProperty('--d', `${(i % 3) * 120}ms`));
+    Array.from(grid.children).forEach((c, i) => (c as HTMLElement).style.setProperty('--d', `${(i % 3) * 80}ms`));
   });
 });
-galleryItems.forEach((c, i) => c.style.setProperty('--d', `${i * 90}ms`));
 
-/* Animated counters */
-const countIO = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target as HTMLElement;
-    const end = Number(el.dataset.count);
-    const suffix = el.dataset.suffix ?? '';
-    const t0 = performance.now();
-    const dur = 1800;
-    const tick = (now: number): void => {
-      const p = Math.min((now - t0) / dur, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    countIO.unobserve(el);
-  });
-}, { threshold: 0.6 });
-$$('[data-count]').forEach(el => countIO.observe(el));
-
-/* Scroll progress bar */
+/* ---------- Scroll progress bar ---------- */
 const prog = byId('scrollProgress');
 let scrollTicking = false;
 function onScrollFrame(): void {
@@ -169,13 +138,13 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 onScrollFrame();
 
-/* Pause hero video when it is off-screen (frees the GPU while scrolling) */
+/* ---------- Pause hero video when off-screen ---------- */
 const heroVideo = byId<HTMLVideoElement>('heroVideo');
 new IntersectionObserver(([en]) => {
   if (en.isIntersecting) heroVideo.play().catch(() => { }); else heroVideo.pause();
 }).observe(byId('hero'));
 
-/* Rooms filter with re-played card animation */
+/* ---------- Rooms filter ---------- */
 const roomTabs = $$('.space-tab');
 const roomCards = $$('.room-card');
 roomTabs.forEach(tab => tab.addEventListener('click', () => {
@@ -188,30 +157,13 @@ roomTabs.forEach(tab => tab.addEventListener('click', () => {
     c.classList.toggle('hide', !show);
     c.classList.remove('pop');
     if (show) {
-      c.style.setProperty('--d', `${n++ * 110}ms`);
+      c.style.setProperty('--d', `${n++ * 80}ms`);
       c.classList.add('active');
-      void c.offsetWidth; // restart animation
+      void c.offsetWidth;
       c.classList.add('pop');
     }
   });
 }));
-
-/* Gallery filter: replay pop animation */
-filterBtns.forEach(btn => btn.addEventListener('click', () => {
-  let n = 0;
-  galleryItems.forEach(it => {
-    if (it.style.display !== 'none') {
-      it.classList.remove('pop');
-      it.style.setProperty('--d', `${n++ * 70}ms`);
-      void it.offsetWidth;
-      it.classList.add('pop');
-    }
-  });
-}));
-
-const galleryGrid = byId('galleryGrid');
-filterBtns.forEach(btn => btn.addEventListener('click', () =>
-  galleryGrid.classList.toggle('filtered', btn.getAttribute('data-filter') !== 'all')));
 
 /* ---------- Environment carousel (auto-slides only while visible) ---------- */
 (function () {
@@ -272,57 +224,37 @@ filterBtns.forEach(btn => btn.addEventListener('click', () =>
     if (Math.abs(dx) > 50) { move(dx < 0 ? 1 : -1); restart(); }
   });
 
-  const onResize = (): void => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(layout); };
-  addEventListener('resize', onResize);
+  addEventListener('resize', () => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(layout); });
   addEventListener('load', layout);
   layout();
 })();
 
-/* ---------- Warm up images in the background after page load ----------
-   Lazy images normally start loading only when they are near the screen, which
-   shows blank boxes on fast scrolling. After load we fetch + decode them one by
-   one while the browser is idle, so they are ready before you scroll to them. */
-window.addEventListener('load', () => {
-  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]'));
-  const idle = (cb: () => void): void =>
-    ('requestIdleCallback' in window)
-      ? (window as any).requestIdleCallback(cb, { timeout: 1500 })
-      : void setTimeout(cb, 200);
-  let i = 0;
-  const step = (): void => {
-    if (i >= imgs.length) return;
-    const img = imgs[i++];
-    img.loading = 'eager';
-    img.decode().catch(() => { }).finally(() => idle(step));
-  };
-  setTimeout(() => idle(step), 1200);
-});
+/* ---------- Images: start loading well before they reach the screen ---------- */
+const imgIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    (e.target as HTMLImageElement).loading = 'eager';
+    imgIO.unobserve(e.target);
+  });
+}, { rootMargin: '1200px 0px' });
+$$<HTMLImageElement>('img[loading="lazy"]').forEach(img => imgIO.observe(img));
 
-/* Rooms videos: play only when visible */
-const roomVideos = $$<HTMLVideoElement>('.room-media video');
-roomVideos.forEach(v => {
-  v.muted = true;
-  v.loop = true;
-  v.playsInline = true;
-  v.preload = 'metadata';
-  v.load();
-});
-const roomVidIO = new IntersectionObserver(entries => {
-  entries.forEach(({ target, isIntersecting }) => {
-    const v = target as HTMLVideoElement;
-    if (isIntersecting) v.play().catch(() => { });
+/* ---------- Videos: buffer when near, play only when visible ---------- */
+const videos = $$<HTMLVideoElement>('.room-media video, .env-img video');
+const nearIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const v = e.target as HTMLVideoElement;
+    v.preload = 'auto';
+    if (v.paused && v.readyState === 0) v.load();
+    nearIO.unobserve(v);
+  });
+}, { rootMargin: '400px 0px' });
+const playIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) v.play().catch(() => { });
     else v.pause();
   });
 }, { threshold: 0.35 });
-roomVideos.forEach(v => roomVidIO.observe(v));
-
-/* Environment videos: play only when visible */
-const envVideos = $$<HTMLVideoElement>('.env-img video');
-const envVidIO = new IntersectionObserver(entries => {
-  entries.forEach(({ target, isIntersecting }) => {
-    const v = target as HTMLVideoElement;
-    if (isIntersecting) v.play().catch(() => { });
-    else v.pause();
-  });
-}, { threshold: 0.5 });
-envVideos.forEach(v => { v.muted = true; envVidIO.observe(v); });
+videos.forEach(v => { v.muted = true; nearIO.observe(v); playIO.observe(v); });
